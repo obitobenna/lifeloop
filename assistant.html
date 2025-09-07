@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LifeLoop Assistant</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            dark: '#111827',
+            card: '#1f2937',
+            accent: '#10b981',
+            user: '#2563eb',
+            bot: '#374151'
+          },
+          fontFamily: {
+            inter: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+  </style>
+</head>
+
+<body class="bg-dark text-white min-h-screen flex flex-col">
+  <header class="bg-card p-4 shadow flex justify-between items-center sticky top-0 z-10">
+    <h1 class="text-2xl font-bold">🤖 LifeLoop Assistant</h1>
+    <a href="dashboard .html" class="text-sm text-accent hover:underline">⬅ Back to Dashboard</a>
+  </header>
+
+  <main class="flex-grow flex flex-col overflow-hidden">
+    <!-- Chat Window -->
+    <div id="chatWindow" class="flex-grow px-4 py-6 overflow-y-auto space-y-4">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-full bg-bot flex items-center justify-center text-white text-xl">🤖</div>
+        <div class="bg-bot p-3 rounded-xl max-w-xl">
+          <p class="text-sm">Hello! I'm your LifeLoop Assistant. Ask me anything about your life, goals, mood, or habits!</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Input Area -->
+    <div class="bg-card p-4 border-t border-gray-700">
+      <form id="chatForm" class="flex items-center gap-3">
+        <input id="chatInput" type="text" placeholder="Type your message..." class="flex-grow px-4 py-2 rounded-lg bg-dark text-white border border-gray-600 focus:outline-none focus:ring-2 focus:ring-accent">
+        <button type="submit" class="bg-accent text-white px-6 py-2 rounded-lg font-semibold hover:bg-green-600">Send</button>
+      </form>
+    </div>
+  </main>
+
+  <script>
+    const chatWindow = document.getElementById("chatWindow");
+    const chatForm = document.getElementById("chatForm");
+    const chatInput = document.getElementById("chatInput");
+
+    chatForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const message = chatInput.value.trim();
+      if (!message) return;
+
+      // User message
+      const userContainer = document.createElement("div");
+      userContainer.className = "flex items-start justify-end gap-3";
+      const userMsg = document.createElement("div");
+      userMsg.className = "bg-user p-3 rounded-xl max-w-xl text-white";
+      userMsg.innerText = message;
+      const userAvatar = document.createElement("div");
+      userAvatar.className = "w-10 h-10 rounded-full bg-user flex items-center justify-center text-white text-xl";
+      userAvatar.innerText = "🧑";
+      userContainer.appendChild(userMsg);
+      userContainer.appendChild(userAvatar);
+      chatWindow.appendChild(userContainer);
+
+      // Bot message (Mocked)
+      setTimeout(() => {
+        const botContainer = document.createElement("div");
+        botContainer.className = "flex items-start gap-3";
+        const botAvatar = document.createElement("div");
+        botAvatar.className = "w-10 h-10 rounded-full bg-bot flex items-center justify-center text-white text-xl";
+        botAvatar.innerText = "🤖";
+        const botMsg = document.createElement("div");
+        botMsg.className = "bg-bot p-3 rounded-xl max-w-xl";
+        botMsg.innerText = `how are you doing: "${message}"`;
+        botContainer.appendChild(botAvatar);
+        botContainer.appendChild(botMsg);
+        chatWindow.appendChild(botContainer);
+        chatWindow.scrollTop = chatWindow.scrollHeight;
+      }, 1000);
+
+      chatInput.value = "";
+      chatWindow.scrollTop = chatWindow.scrollHeight;
+    });
+  </script>
+</body>
+
+</html>

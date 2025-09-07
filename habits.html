@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LifeLoop Habits</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            dark: '#111827',
+            card: '#1f2937',
+            accent: '#10b981',
+            warning: '#facc15',
+            danger: '#ef4444'
+          },
+          fontFamily: {
+            inter: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+  </style>
+</head>
+
+<body class="bg-dark text-white min-h-screen p-4 md:p-6">
+  <header class="mb-6">
+    <h1 class="text-3xl font-bold">🔁 Habit Tracker</h1>
+    <p class="text-gray-400 mt-2">Build consistency with daily, weekly, and monthly habits.</p>
+  </header>
+    <a href="dashboard .html" class="text-sm text-accent hover:underline mb-4">⬅ Back to Dashboard</a>
+
+  <!-- New Habit Form -->
+  <section class="bg-card p-6 rounded-xl shadow-lg mb-10">
+    <h2 class="text-2xl font-semibold mb-4">Add a New Habit</h2>
+    <form class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div>
+        <label class="block text-sm mb-1">Habit Name</label>
+        <input type="text" placeholder="e.g. Morning Run" class="w-full px-4 py-2 rounded-lg bg-dark text-white border border-gray-600 focus:outline-none focus:ring-2 focus:ring-accent">
+      </div>
+      <div>
+        <label class="block text-sm mb-1">Frequency</label>
+        <select class="w-full px-4 py-2 rounded-lg bg-dark text-white border border-gray-600 focus:outline-none focus:ring-2 focus:ring-accent">
+          <option>Daily</option>
+          <option>Weekly</option>
+          <option>Monthly</option>
+        </select>
+      </div>
+      <div class="md:col-span-2">
+        <button type="submit" class="bg-accent px-6 py-2 rounded-lg text-white font-semibold hover:bg-green-500">Add Habit</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Habit List -->
+  <section>
+    <h2 class="text-2xl font-semibold mb-4">📋 Your Habits</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <!-- Habit Card -->
+      <div class="bg-card p-5 rounded-xl shadow-md hover:shadow-lg">
+        <div class="flex justify-between items-center mb-2">
+          <h3 class="text-lg font-semibold">🚰 Drink Water</h3>
+          <span class="bg-accent text-white text-xs px-2 py-1 rounded-full">Daily</span>
+        </div>
+        <p class="text-gray-400 text-sm mb-4">Track hydration — 8 glasses per day.</p>
+        <div class="grid grid-cols-7 gap-2">
+          <div class="w-6 h-6 rounded-full bg-gray-700 hover:bg-accent cursor-pointer"></div>
+          <div class="w-6 h-6 rounded-full bg-gray-700 hover:bg-accent cursor-pointer"></div>
+          <div class="w-6 h-6 rounded-full bg-gray-700 hover:bg-accent cursor-pointer"></div>
+          <div class="w-6 h-6 rounded-full bg-gray-700 hover:bg-accent cursor-pointer"></div>
+          <div class="w-6 h-6 rounded-full bg-gray-700 hover:bg-accent cursor-pointer"></div>
+          <div class="w-6 h-6 rounded-full bg-gray-700 hover:bg-accent cursor-pointer"></div>
+          <div class="w-6 h-6 rounded-full bg-gray-700 hover:bg-accent cursor-pointer"></div>
+        </div>
+      </div>
+
+      <div class="bg-card p-5 rounded-xl shadow-md hover:shadow-lg">
+        <div class="flex justify-between items-center mb-2">
+          <h3 class="text-lg font-semibold">📖 Read 30 Mins</h3>
+          <span class="bg-accent text-white text-xs px-2 py-1 rounded-full">Daily</span>
+        </div>
+        <p class="text-gray-400 text-sm mb-4">Read books or articles for mental growth.</p>
+        <div class="grid grid-cols-7 gap-2">
+          <div class="w-6 h-6 rounded-full bg-gray-700 hover:bg-accent cursor-pointer"></div>
+          <div class="w-6 h-6 rounded-full bg-gray-700 hover:bg-accent cursor-pointer"></div>
+          <div class="w-6 h-6 rounded-full bg-gray-700 hover:bg-accent cursor-pointer"></div>
+          <div class="w-6 h-6 rounded-full bg-gray-700 hover:bg-accent cursor-pointer"></div>
+          <div class="w-6 h-6 rounded-full bg-gray-700 hover:bg-accent cursor-pointer"></div>
+          <div class="w-6 h-6 rounded-full bg-gray-700 hover:bg-accent cursor-pointer"></div>
+          <div class="w-6 h-6 rounded-full bg-gray-700 hover:bg-accent cursor-pointer"></div>
+        </div>
+      </div>
+
+      <div class="bg-card p-5 rounded-xl shadow-md hover:shadow-lg">
+        <div class="flex justify-between items-center mb-2">
+          <h3 class="text-lg font-semibold">🧘 Meditation</h3>
+          <span class="bg-accent text-white text-xs px-2 py-1 rounded-full">Weekly</span>
+        </div>
+        <p class="text-gray-400 text-sm mb-4">Calm the mind, focus the spirit.</p>
+        <div class="grid grid-cols-7 gap-2">
+          <div class="w-6 h-6 rounded-full bg-gray-700 hover:bg-accent cursor-pointer"></div>
+          <div class="w-6 h-6 rounded-full bg-gray-700 hover:bg-accent cursor-pointer"></div>
+          <div class="w-6 h-6 rounded-full bg-gray-700 hover:bg-accent cursor-pointer"></div>
+          <div class="w-6 h-6 rounded-full bg-gray-700 hover:bg-accent cursor-pointer"></div>
+          <div class="w-6 h-6 rounded-full bg-gray-700 hover:bg-accent cursor-pointer"></div>
+          <div class="w-6 h-6 rounded-full bg-gray-700 hover:bg-accent cursor-pointer"></div>
+          <div class="w-6 h-6 rounded-full bg-gray-700 hover:bg-accent cursor-pointer"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Floating Assistant Icon -->
+  <div id="assistant-toggle" class="fixed bottom-6 right-6 bg-accent p-3 rounded-full shadow-lg cursor-pointer z-50 hover:bg-green-600">
+    <span class="text-white text-xl">💬</span>
+  </div>
+
+  <!-- Assistant Sidebar -->
+  <div id="assistant-sidebar" class="fixed top-0 right-0 w-full sm:w-96 h-full bg-card shadow-lg z-40 transform translate-x-full transition-transform duration-300 ease-in-out">
+    <div class="p-4 border-b border-gray-700 flex justify-between items-center">
+      <h2 class="text-lg font-semibold">LifeLoop Assistant</h2>
+      <button onclick="toggleSidebar()" class="text-white text-xl">&times;</button>
+    </div>
+    <div class="p-4 h-[calc(100%-4rem)] overflow-y-auto">
+      <p class="text-sm text-gray-400 mb-4">👋 How can I help you today?</p>
+      <textarea placeholder="Ask me anything..." class="w-full p-2 rounded bg-dark text-white border border-gray-600 resize-none h-24"></textarea>
+      <button class="mt-2 bg-accent w-full py-2 rounded text-white font-semibold hover:bg-green-600">Send</button>
+    </div>
+  </div>
+  <script>
+    const toggleSidebar = () => {
+      const sidebar = document.getElementById('assistant-sidebar');
+      sidebar.classList.toggle('translate-x-full');
+    };
+    document.getElementById('assistant-toggle').addEventListener('click', toggleSidebar);
+  </script>
+</body>
+</html>

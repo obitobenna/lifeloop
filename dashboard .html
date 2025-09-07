@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en" class="">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LifeLoop Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#6366f1',
+            dark: '#111827',
+            card: '#1f2937',                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      
+            accent: '#10b981'
+          },
+          fontFamily: {
+            inter: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+  </style>
+</head>
+
+<body class="bg-white text-black dark:bg-dark dark:text-white min-h-screen flex">
+  <!-- Sidebar -->
+  <aside class="w-64 bg-gray-100 dark:bg-card p-6 flex flex-col gap-6">
+    <h1 class="text-2xl font-bold text-dark dark:text-white">LifeLoop</h1>
+    <nav class="flex flex-col gap-4">
+      <a href="dashboard .html" class="text-gray-800 dark:text-gray-300 hover:text-black dark:hover:text-white">📊 Dashboard</a>
+      <a href="journal.html" class="text-gray-800 dark:text-gray-300 hover:text-black dark:hover:text-white">🧠 Journal</a>
+      <a href="goals.html" class="text-gray-800 dark:text-gray-300 hover:text-black dark:hover:text-white">🎯 Goals</a>
+      <a href="habits.html" class="text-gray-800 dark:text-gray-300 hover:text-black dark:hover:text-white">📈 Habits</a>
+      <a href="assistant.html" class="text-gray-800 dark:text-gray-300 hover:text-black dark:hover:text-white">💬 Assistant</a>
+      <a href="mood.html" class="text-gray-800 dark:text-gray-300 hover:text-black dark:hover:text-white">😌 Mood</a>
+    </nav>
+    <button onclick="toggleTheme()" class="mt-4 text-accent text-sm hover:underline">Toggle Theme</button>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="flex-1 p-6 bg-white dark:bg-dark">
+    <!-- Topbar -->
+    <div class="flex justify-between items-center mb-6">
+     <h2 id="greeting" class="text-3xl font-semibold"></h2>
+      <div class="flex items-center gap-4">
+        <input type="text" placeholder="Search..." class="bg-gray-100 dark:bg-card px-4 py-2 rounded-lg text-black dark:text-white placeholder-gray-500">
+        <img src="https://i.pravatar.cc/40" class="rounded-full w-10 h-10" alt="Avatar">
+      </div>
+    </div>
+
+    <!-- Stat Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+      <div class="bg-gray-100 dark:bg-card p-4 rounded-xl shadow">
+        <p class="text-gray-500 dark:text-gray-400">Today's Focus</p>
+        <h3 class="text-2xl font-semibold">3 Tasks</h3>
+        <p class="text-green-400">+1 from yesterday</p>
+      </div>
+      <div class="bg-gray-100 dark:bg-card p-4 rounded-xl shadow">
+        <p class="text-gray-500 dark:text-gray-400">Mood Check-ins</p>
+        <h3 class="text-2xl font-semibold">5 Entries</h3>
+        <p class="text-blue-400">Keep going!</p>
+      </div>
+      <div class="bg-gray-100 dark:bg-card p-4 rounded-xl shadow">
+        <p class="text-gray-500 dark:text-gray-400">Goals Progress</p>
+        <h3 class="text-2xl font-semibold">72%</h3>
+        <p class="text-yellow-400">Almost there!</p>
+      </div>
+      <div class="bg-gray-100 dark:bg-card p-4 rounded-xl shadow">
+        <p class="text-gray-500 dark:text-gray-400">Habits Tracked</p>
+        <h3 class="text-2xl font-semibold">4 / 6</h3>
+        <p class="text-red-400">2 missed today</p>
+      </div>
+    </div>
+
+    <!-- Middle Section -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+      <!-- Project Overview -->
+      <div class="bg-gray-100 dark:bg-card p-6 rounded-xl shadow">
+        <h4 class="text-xl font-semibold mb-4">Open Loops</h4>
+        <ul class="space-y-3">
+          <li class="flex items-center justify-between">
+            <span>📝 Reflect on yesterday</span>
+            <span class="text-gray-400 text-sm">Due Today</span>
+          </li>
+          <li class="flex items-center justify-between">
+            <span>📖 Read 10 pages</span>
+            <span class="text-gray-400 text-sm">In Progress</span>
+          </li>
+          <li class="flex items-center justify-between">
+            <span>🏃 15 min walk</span>
+            <span class="text-green-400 text-sm">Done</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Mood Chart -->
+      <div class="bg-gray-100 dark:bg-card p-6 rounded-xl shadow text-center">
+        <h4 class="text-xl font-semibold mb-4">Mood Tracker</h4>
+        <canvas id="moodChart" class="w-full h-40"></canvas>
+      </div>
+    </div>
+
+    <!-- Life Score Index -->
+    <div class="bg-gray-100 dark:bg-card p-6 rounded-xl shadow text-center mb-6">
+      <h4 class="text-xl font-semibold mb-4">📈 Life Score Index</h4>
+      <canvas id="lifeScoreChart" class="w-full h-60"></canvas>
+      <p class="mt-4 text-gray-500 dark:text-gray-400">Your overall life score today is <span class="text-green-400 font-bold">78</span>/100</p>
+      <p class="text-sm text-gray-400">Yesterday: 71 → <span class="text-green-400">+7</span></p>
+    </div>
+
+    <!-- AI Assistant CTA -->
+    <div class="bg-gradient-to-r from-indigo-600 to-purple-600 p-6 rounded-xl shadow text-white text-center">
+      <h4 class="text-2xl font-semibold mb-2">Need a hand?</h4>
+      <p class="mb-4">Chat with LifeLoop AI and get personalized guidance.</p>
+      <a href="assistant.html" class="bg-white text-indigo-700 font-semibold px-6 py-2 rounded-lg hover:bg-gray-100">Launch AI Assistant</a>
+    </div>
+
+    <!-- Floating Assistant Icon -->
+    <div id="assistant-toggle" class="fixed bottom-6 right-6 bg-accent p-3 rounded-full shadow-lg cursor-pointer z-50 hover:bg-green-600">
+      <span class="text-white text-xl">💬</span>
+    </div>
+  </main>
+
+  <script>
+
+      const greetingElement = document.getElementById("greeting");
+  const hour = new Date().getHours();
+
+   let greeting = "Hello, Tobe 👋";
+     if (hour < 12) {
+    greeting = "Good morning, Tobe ☀️";
+  } else if (hour < 18) {
+    greeting = "Good afternoon, Tobe 🌤️";
+  } else {
+    greeting = "Good evening, Tobe 🌙";
+  }
+
+  greetingElement.textContent = greeting;
+    function toggleTheme() {
+      const root = document.documentElement;
+      root.classList.toggle('dark');
+      const mode = root.classList.contains('dark') ? 'dark' : 'light';
+      localStorage.setItem('theme', mode);
+    }
+
+    if (localStorage.getItem('theme') === 'dark') {
+      document.documentElement.classList.add('dark');
+    }
+
+    const ctx = document.getElementById('moodChart').getContext('2d');
+    new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+        datasets: [{
+          label: 'Mood Score',
+          data: [2, 4, 3, 5, 4, 2, 5],
+          backgroundColor: 'rgba(79, 70, 229, 0.2)',
+          borderColor: 'rgba(79, 70, 229, 1)',
+          borderWidth: 2,
+          tension: 0.3,
+          fill: true,
+          pointRadius: 5,
+          pointHoverRadius: 7
+        }]
+      },
+      options: {
+        scales: {
+          y: {
+            beginAtZero: true,
+            min: 1,
+            max: 5,
+            ticks: {
+              stepSize: 1,
+              color: '#ffffff',
+              callback: function (value) {
+                const moods = ['😢', '😟', '😐', '😊', '😄'];
+                return moods[value - 1] || value;
+              }
+            }
+          },
+          x: {
+            ticks: {
+              color: '#ffffff'
+            }
+          }
+        },
+        plugins: {
+          legend: {
+            labels: {
+              color: '#ffffff'
+            }
+          }
+        }
+      }
+    });
+
+    const lifeScoreCtx = document.getElementById('lifeScoreChart').getContext('2d');
+    new Chart(lifeScoreCtx, {
+      type: 'bar',
+      data: {
+        labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+        datasets: [{
+          label: 'Life Score',
+          data: [70, 75, 72, 77, 73, 76, 78],
+          backgroundColor: 'rgba(16, 185, 129, 0.6)',
+          borderColor: 'rgba(16, 185, 129, 1)',
+          borderWidth: 1
+        }]
+      },
+      options: {
+        scales: {
+          y: {
+            beginAtZero: true,
+            ticks: {
+              color: '#ffffff'
+            }
+          },
+          x: {
+            ticks: {
+              color: '#ffffff'
+            }
+          }
+        },
+        plugins: {
+          legend: {
+            labels: {
+              color: '#ffffff'
+            }
+          }
+        }
+      }
+    });
+  </script>
+</body>
+
+</html>
